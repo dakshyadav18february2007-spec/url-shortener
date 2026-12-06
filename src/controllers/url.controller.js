@@ -4,7 +4,7 @@ import { baseUrl } from "../config/server.config.js";
 
 export const createUrl = async(req,res)=>{
     try {
-        const {originalUrl } = req.body
+        const {originalUrl} = req.body
 
         if (!originalUrl || typeof originalUrl !=="string")
         {
