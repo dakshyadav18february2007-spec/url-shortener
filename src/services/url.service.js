@@ -3,7 +3,7 @@ import Url from "../models/url.model.js";
 
 export const createShortUrl = async (originalUrl)=>{
 
-    const UrlObj = await Url.findOne({originalUrl})
+    let UrlObj = await Url.findOne({originalUrl})
         if(UrlObj)
         {
             return {UrlObj , alreadyExisting:true}
