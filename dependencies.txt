@@ -1,0 +1,11 @@
+project dependencies:
+
+dotenv
+mongoose
+express
+nanoid
+
+
+dev dependencies:
+
+nodemon
