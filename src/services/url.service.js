@@ -10,9 +10,30 @@ export const createShortUrl = async (originalUrl)=>{
         }
 
 
-    const shortCode = nanoid(7)
-    UrlObj = await Url.create({originalUrl , shortCode})
+    
+        //handling collision in nanoid
+    let retryLimit = 5;
+    while(!UrlObj && retryLimit >0)
+    {
+        retryLimit -=1
+        const shortCode = nanoid(7)
+        try {
+            UrlObj = await Url.create({originalUrl , shortCode})
+        }catch(error)
+        {
+            if (error.code == 11000 && error.keyPattern?.shortCode == 1) // uniqueness of shortcode violated
+            {
+                continue
+            }
+            else 
+                throw new Error("internal server error while creating shortCode")
+        }
+    }
+    
+    if (UrlObj)
     return {UrlObj, alreadyExisting:false}
+    else
+        throw new Error ("internal server error while creating shortCode limit reached , please try again")
 }
 
 export const getUrlAndTraceClick = async(shortCode)=>{
