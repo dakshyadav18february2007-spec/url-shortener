@@ -25,6 +25,16 @@ export const createShortUrl = async (originalUrl)=>{
             {
                 continue
             }
+
+            else if (error.code == 11000 && error.keyPattern?.originalUrl ==1)//race condition with originalUrl
+            {
+                UrlObj = await Url.findOne({originalUrl})
+                if (UrlObj)
+                {
+                    return {UrlObj, alreadyExisting:true}
+                }
+                
+            }
             else 
                 throw new Error("internal server error while creating shortCode")
         }

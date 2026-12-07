@@ -4,7 +4,8 @@ const urlSchema = new mongoose.Schema(
     {
         originalUrl:{
             type:String,
-            required:true
+            required:true,
+            unique:true
         },
 
         shortCode:{

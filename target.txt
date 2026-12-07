@@ -1,2 +1,7 @@
 deal with collision problem in nanoid -> daksh 6 dec 4:50pm ✅
-deal with race condition problem while creating shortcode -> daksh 7 dec 4:30 pm
+Soln -> add a retry limit of 5 and still if fails then inform the user to try again
+
+
+deal with race condition problem while creating shortcode -> daksh 7 dec 4:30 pm ✅
+
+Soln -> add a unique constraint to originalUrl and on violation of this uniqueness , return a successfull response to user with already generated shortcode , without generating a new shortcode
