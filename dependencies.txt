@@ -9,3 +9,4 @@ nanoid
 dev dependencies:
 
 nodemon
+jest

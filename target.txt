@@ -3,5 +3,25 @@ Soln -> add a retry limit of 5 and still if fails then inform the user to try ag
 
 
 deal with race condition problem while creating shortcode -> daksh 7 dec 4:30 pm ✅
-
 Soln -> add a unique constraint to originalUrl and on violation of this uniqueness , return a successfull response to user with already generated shortcode , without generating a new shortcode
+
+
+learn jest for automated testing ✅
+
+add the following tests
+1. URL creation
+    ✅  Creates a new short URL when the original URL doesn't exist.
+    ✅  Returns the existing short URL when the original URL already exists.
+2. Nanoid collision handling
+    ✅Generates another shortcode when Nanoid produces an already-existing shortcode & Successfully creates the URL when a subsequent shortcode is unique.
+    ✅Throws an error if all 5 shortcode generation attempts fail.
+3. Duplicate original URL handling
+- [ ] Handles a duplicate originalUrl error (MongoDB error code 11000).
+- [ ] Fetches and returns the existing URL document after encountering that duplicate.
+- [ ] Throws an error if the existing document cannot be found after the duplicate-key error.
+4. Unexpected database errors
+- [ ] Throws an error if findOne() fails.
+- [ ] Throws an error if create() fails for a reason other than a duplicate-key collision.
+5. Concurrent requests
+- [ ] Two simultaneous requests for the same original URL should not create duplicate documents.
+- [ ] Both requests should ultimately receive the same shortcode.
