@@ -16,12 +16,12 @@ add the following tests
     ✅Generates another shortcode when Nanoid produces an already-existing shortcode & Successfully creates the URL when a subsequent shortcode is unique.
     ✅Throws an error if all 5 shortcode generation attempts fail.
 3. Duplicate original URL handling
-- [ ] Handles a duplicate originalUrl error (MongoDB error code 11000).
-- [ ] Fetches and returns the existing URL document after encountering that duplicate.
-- [ ] Throws an error if the existing document cannot be found after the duplicate-key error.
+    ✅Handles a duplicate originalUrl error (MongoDB error code 11000)&
+    Fetches and returns the existing URL document after encountering that duplicate.
+    ✅Throws an error if the existing document cannot be found after the duplicate-key error.
 4. Unexpected database errors
-- [ ] Throws an error if findOne() fails.
-- [ ] Throws an error if create() fails for a reason other than a duplicate-key collision.
+    ✅Throws an error if findOne() fails.
+    ✅Throws an error if create() fails for a reason other than a duplicate-key collision.
 5. Concurrent requests
-- [ ] Two simultaneous requests for the same original URL should not create duplicate documents.
-- [ ] Both requests should ultimately receive the same shortcode.
+    ✅Two simultaneous requests for the same original URL should not create duplicate documents.
+    ✅Both requests should ultimately receive the same shortcode.
