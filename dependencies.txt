@@ -3,6 +3,7 @@ project dependencies:
 dotenv
 mongoose
 express
+express-rate-limit
 nanoid
 
 

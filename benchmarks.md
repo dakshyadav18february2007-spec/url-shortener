@@ -23,3 +23,10 @@
     -b '{"originalUrl":"https://example.com/[<id>]"}' 
     https://url-shortener-cn3c.onrender.com/api/urls
 #
+
+### Rate Limiter 
+1) curl -X POST http://localhost:3000/api/urls \
+  -H "Content-Type: application/json" \
+  -d '{"originalUrl":"https://example.com"}'
+
+    Reply -> Request Limit Reached ,  please try again later

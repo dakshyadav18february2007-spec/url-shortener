@@ -50,7 +50,7 @@ export const getUrlAndTraceClick = async(shortCode)=>{
     const originalUrl = await Url.findOneAndUpdate(
                                                     {shortCode} , 
                                                     {$inc:{clicks:1}},
-                                                    {new:true}
+                                                    {returnDocument:"after"}
     )
     return originalUrl
 }

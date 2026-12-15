@@ -1,7 +1,7 @@
 import express from "express"
 import urlRouter from "./routes/url.routes.js"
 import { redirectUrl } from "./controllers/url.controller.js"
-
+import { redirectLimiter } from "./middlewares/rateLimiter.middleware.js"
 const app = express()
 
 app.use(express.json())
@@ -12,6 +12,6 @@ app.get("/" , (req,res)=>{
 
 app.use("/api/urls" , urlRouter)
 
-app.get("/:shortCode" ,redirectUrl )
+app.get("/:shortCode" ,redirectLimiter , redirectUrl )
 
 export default app
