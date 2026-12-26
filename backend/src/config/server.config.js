@@ -6,5 +6,5 @@ const baseUrl = process.env.BACKEND_MODE === "prod" ? "https://url-shortener-lma
 
 
 //"https://url-shortener-cn3c.onrender.com" : `http://localhost:${port}`
-https://url-shortener-lmao.vercel.app
+//https://url-shortener-lmao.vercel.app
 export {port,baseUrl }
