@@ -3,27 +3,33 @@ import './App.css'
 
 function App(){
 	const [url ,setUrl] = useState("");
-	const [shortUrl , setShortUrl] = useState("https://www.youtube.com")	
+	const [shortUrl , setShortUrl] = useState("")	
 	const [error , setError] = useState("")
 
 	async function handleSubmit(event){
 		event.preventDefault();
 		setShortUrl("")
 		setError("")
+		const mode = "prod" // use prod for production and test for local
+		const baseUrl = mode === "test" ? "http://localhost:3000" : "https://url-shortener-cn3c.onrender.com";
 		try{
-		const response = await fetch("http://localhost:3000/api/urls",{
+		const requestUrl = baseUrl + "/api/urls"
+		const response = await fetch(requestUrl ,{
 										method:"POST",
 										headers: { "Content-Type":"application/json"},
 										body: JSON.stringify({originalUrl : url})
 										}
 					)
+
+		const data = await response.json()
 		if(!response.ok)
 		{
-			throw new Error(`ERROR : ${response.statusText}`)
+			const errorMessage = data.message
+			console.log(data)
+			throw new Error(`ERROR : ${errorMessage}`)
 		}
 		
 						
-		const data = await response.json()
 		setShortUrl(data.shortUrl)
 		}
 		catch(err)
