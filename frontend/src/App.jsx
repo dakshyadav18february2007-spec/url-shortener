@@ -10,7 +10,7 @@ function App(){
 		event.preventDefault();
 		setShortUrl("")
 		setError("")
-		const mode = "prod" // use prod for production and test for local
+		const mode = import.meta.env.FRONTEND_MODE
 		const baseUrl = mode === "test" ? "http://localhost:3000" : "https://url-shortener-cn3c.onrender.com";
 		try{
 		const requestUrl = baseUrl + "/api/urls"

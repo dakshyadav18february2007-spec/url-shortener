@@ -5,7 +5,7 @@ import { redirectUrl } from "./controllers/url.controller.js"
 import { redirectLimiter } from "./middlewares/rateLimiter.middleware.js"
 const app = express()
 app.use(cors({
-	origin:"http://localhost:5173"
+	origin:["http://localhost:5173" , "https://url-shortener-lmao.vercel.app"]
 }))
 app.set("trust proxy",1)
 app.use(express.json())
