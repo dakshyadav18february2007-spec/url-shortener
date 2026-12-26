@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:shortCode",
+      "destination": "https://url-shortener-cn3c.onrender.com/:shortCode"
+    }
+  ]
+}
